@@ -1,24 +1,44 @@
-import java.util.*;
-
 class Solution {
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        List<List<Integer>> result = new ArrayList<>();
-        backtrack(candidates, target, 0, new ArrayList<>(), result);
-        return result;
+         List<List<Integer>> answer = new ArrayList<>();
+
+        List<Integer> current = new ArrayList<>();
+ 
+       
+        backtrack(0, target, candidates, current, answer);
+ 
+        return answer;
+    
+        
+    
+    
     }
 
-    private void backtrack(int[] candidates, int target, int start,
-                           List<Integer> current, List<List<Integer>> result) {
+
+
+
+     private void backtrack(int index, int target, int[] candidates,
+                           List<Integer> current, List<List<Integer>> answer) {
+
         if (target == 0) {
-            result.add(new ArrayList<>(current));
+            answer.add(new ArrayList<>(current));
             return;
         }
-        if (target < 0) return;
-
-        for (int i = start; i < candidates.length; i++) {
-            current.add(candidates[i]);
-            backtrack(candidates, target - candidates[i], i, current, result);
-            current.remove(current.size() - 1); 
+ 
+ 
+        if (index == candidates.length) {
+            return;
         }
+ 
+       
+        if (candidates[index] <= target) {
+            current.add(candidates[index]);
+         backtrack(index, target - candidates[index], candidates, current, answer);
+         current.remove(current.size() - 1);
+        } else {
+         
+        }
+ 
+        backtrack(index + 1, target, candidates, current, answer);
     }
 }
