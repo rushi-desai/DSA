@@ -29,7 +29,7 @@ class Solution {
                 l2=l2.next;
             }
 
-            sum= sum+carry;
+            sum+=carry;
             carry = sum/10;
 
             ListNode node = new ListNode(sum%10);
