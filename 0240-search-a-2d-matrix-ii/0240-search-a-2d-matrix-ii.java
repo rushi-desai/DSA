@@ -6,16 +6,16 @@ class Solution {
         }
  
     
-        int rows = matrix.length;
-        int cols = matrix[0].length;
+        int row= matrix.length;
+        int col = matrix[0].length;
  
        
-        int row = 0;
-        int col = cols - 1;
+        int i= 0;
+        int j = col - 1;
  
-        while (row < rows && col >= 0) {
+        while (i<row && j >= 0) {
             
-            int current = matrix[row][col];
+            int current = matrix[i][j];
  
             if (current == target) {
                 return true;
@@ -23,10 +23,10 @@ class Solution {
  
             
             if (current > target) {
-                col--;
+                j--;
             } else {
                 
-                row++;
+                i++;
             }
         }
  
