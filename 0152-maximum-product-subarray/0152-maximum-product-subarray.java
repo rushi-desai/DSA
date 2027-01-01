@@ -1,31 +1,30 @@
 class Solution {
     public int maxProduct(int[] nums) {
 
+        int n = nums.length;
 
-        int maxproduct = nums[0];
-        int minproduct = nums[0];
-        int result = nums[0];
+        int prefix = 1;
+        int suffix = 1;
 
+        int ans = Integer.MIN_VALUE;
 
+        for (int i = 0; i < n; i++) {
 
-
-        for(int i =1;i<nums.length;i++){
-            int current = nums[i];
-
-
-            if(current<0){
-
-                int temp = maxproduct;
-                maxproduct=minproduct;
-                minproduct=temp;
+            if (prefix == 0) {
+                prefix = 1;
             }
 
-            maxproduct = Math.max(current , maxproduct*current);
-            minproduct = Math.min(current, minproduct*current);
-            result = Math.max(result,maxproduct);
+            if (suffix == 0) {
+                suffix = 1;
+            }
+
+            prefix = prefix * nums[i];
+
+            suffix = suffix * nums[n - 1 - i];
+
+            ans = Math.max(ans, Math.max(prefix, suffix));
         }
 
-  return result;
-        
+        return ans;
     }
 }
